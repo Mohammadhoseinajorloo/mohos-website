@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLangFromUrl, getLangPrefix, getLocalizedPath, languages } from '../../lib/i18n.js';
+
+export function getStaticPaths() {
+  const pages = ['about', 'projects', 'blog', 'resume'];
+  return languages.flatMap((lang) => pages.map((page) => ({ params: { lang, page } })));
+}
+
+const lang = getLangFromUrl(Astro.url);
+const { page = 'about' } = Astro.params;
+const title = page.charAt(0).toUpperCase() + page.slice(1);
+const description = `${title} page for Mohammad Hossein Ajorloo (mohos), coming soon.`;
+const homeHref = `${getLangPrefix(lang)}/`;
+const contactHref = getLocalizedPath(lang, 'contact');
+const primaryButton =
+  'inline-flex items-center rounded-md bg-text-strong px-5 py-3 text-sm font-medium text-bg ' +
+  'transition-opacity duration-150 ease-out hover:opacity-80 ' +
+  'focus-visible:outline-2 focus-visible:outline-offset-2';
+const outlineButton =
+  'inline-flex items-center rounded-md border border-border px-5 py-3 text-sm font-medium ' +
+  'text-text transition-colors duration-150 ease-out hover:bg-bg-subtle ' +
+  'focus-visible:outline-2 focus-visible:outline-offset-2';
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${title} · Mohammad Hossein Ajorloo`}
+  description={description}
+>
+  <section class="mx-auto w-full max-w-[1100px] px-4 py-16 sm:px-8 lg:py-24">
+    <p class="font-mono text-sm uppercase tracking-wider text-muted">{lang}</p>
+    <h1 class="mt-3 text-4xl font-semibold tracking-tight text-text-strong sm:text-5xl">{title}</h1>
+    <p class="mt-4 max-w-[60ch] text-lg leading-relaxed text-text">
+      This page is coming soon. In the meantime, explore the homepage or get in touch.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class={primaryButton} href={homeHref}>Back to home</a>
+      <a class={outlineButton} href={contactHref}>Contact</a>
+    </div>
+  </section>
+</BaseLayout>
