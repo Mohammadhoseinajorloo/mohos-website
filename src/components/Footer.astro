@@ -1,0 +1,35 @@
+---
+const links = [
+  { label: 'GitHub', href: 'https://github.com/Mohammadhoseinajorloo', external: true },
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/mohammadhoseinajorloo', external: true },
+  { label: 'Email', href: 'mailto:mohammadhoseinajorloo76@gmail.com' },
+  { label: 'RSS', href: '/rss.xml' },
+];
+
+const containerClass =
+  'mx-auto flex w-full max-w-[1100px] flex-col gap-4 px-4 py-8 text-sm text-muted sm:px-8 ' +
+  'md:flex-row md:items-center md:justify-between';
+const linkClass =
+  'text-muted underline-offset-4 transition-colors duration-150 ease-out hover:text-text-strong ' +
+  'hover:underline focus-visible:outline-2 focus-visible:outline-offset-2';
+---
+
+<footer class="border-t border-border bg-bg" data-site-footer>
+  <div class={containerClass}>
+    <p>© 2026 Mohammad Hossein Ajorloo</p>
+    <ul class="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Footer links">
+      {links.map((link) => (
+        <li>
+          <a
+            class={linkClass}
+            href={link.href}
+            {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p>Built with Astro</p>
+  </div>
+</footer>
