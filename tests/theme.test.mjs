@@ -7,6 +7,7 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => readFileSync(path.join(root, file), 'utf8');
 const toggle = read('src/components/ThemeToggle.astro');
+const languageToggle = read('src/components/LanguageToggle.astro');
 const header = read('src/components/Header.astro');
 const page = read('src/pages/[lang]/index.astro');
 
@@ -57,12 +58,10 @@ test('header sticks to the top with overlay z-index and full navigation', () => 
   assert.match(header, /hover:text-text-strong/);
 });
 
-test('header includes theme and language toggles plus mobile menu controls', () => {
-  assert.match(header, /<ThemeToggle \/>/);
-  assert.match(header, /const otherLang = lang === 'fa' \? 'en' : 'fa'/);
-  assert.match(header, /Astro\.url\.pathname\.replace/);
-  assert.match(header, /data-language-toggle=\{otherLang\}/);
-  assert.match(header, /\{otherLang\.toUpperCase\(\)\}/);
+test('header mounts theme and language toggles plus mobile menu controls', () => {
+  assert.match(header, /import ThemeToggle from '\.\/ThemeToggle\.astro'/);
+  assert.match(header, /import LanguageToggle from '\.\/LanguageToggle\.astro'/);
+  assert.match(header, /<ThemeToggle \/>[\s\S]*?<LanguageToggle lang=\{lang\} \/>/);
   assert.match(header, /class="hidden items-center gap-6 lg:flex"/);
   assert.match(header, /class="hidden border-t border-border lg:hidden"/);
   assert.match(header, /aria-controls="mobile-navigation"/);
@@ -70,13 +69,42 @@ test('header includes theme and language toggles plus mobile menu controls', () 
   assert.match(header, /lg:hidden/);
 });
 
-test('mobile menu toggles visibility, closes on navigation or Escape, and persists language', () => {
+test('mobile menu toggles visibility and closes on navigation or Escape', () => {
   assert.match(header, /const menu = header\?\.querySelector\('\[data-mobile-menu\]'\)/);
   assert.match(header, /function setMenuOpen\(open\)/);
   assert.match(header, /toggle\?\.setAttribute\('aria-expanded', String\(open\)\)/);
   assert.match(header, /menu\?\.classList\.toggle\('hidden', !open\)/);
   assert.match(header, /event\.key === 'Escape'/);
-  assert.match(header, /localStorage\.setItem\('language'/);
+});
+
+test('language toggle links to the same page in the opposite language', () => {
+  assert.match(languageToggle, /const \{ lang = getLangFromUrl\(Astro\.url\) \} = Astro\.props/);
+  assert.match(languageToggle, /const otherLang = lang === 'fa' \? 'en' : 'fa'/);
+  assert.match(languageToggle, /Astro\.url\.pathname\.replace/);
+  assert.match(languageToggle, /getLangPrefix\(otherLang\)/);
+  assert.match(languageToggle, /<a[\s\S]*?href=\{languageHref\}/);
+  assert.match(languageToggle, /data-language-toggle=\{otherLang\}/);
+  assert.match(languageToggle, /\{otherLang\.toUpperCase\(\)\}/);
+  assert.match(
+    languageToggle,
+    /aria-label=\{`Switch language to \$\{otherLang\.toUpperCase\(\)\}`\}/,
+  );
+});
+
+test('language toggle persists the chosen language to localStorage', () => {
+  assert.match(languageToggle, /querySelector\('\[data-language-toggle\]'\)/);
+  assert.match(languageToggle, /addEventListener\('click'/);
+  assert.match(languageToggle, /localStorage\.setItem\('language'/);
+  assert.match(languageToggle, /dataset\.languageToggle/);
+});
+
+test('language toggle is available across all page shells', () => {
+  const layout = read('src/layouts/BaseLayout.astro');
+  const placeholderPage = read('src/pages/[lang]/[page].astro');
+  assert.match(header, /<LanguageToggle lang=\{lang\} \/>/);
+  assert.match(page, /<Header lang=\{lang\} \/>/);
+  assert.match(layout, /<Header lang=\{lang\} \/>/);
+  assert.match(placeholderPage, /<BaseLayout/);
 });
 
 test('theme changes use subtle transitions while respecting reduced motion', () => {
@@ -89,12 +117,15 @@ test('theme changes use subtle transitions while respecting reduced motion', () 
 
 test('toggle uses semantic tokens and files respect style limits', () => {
   assert.doesNotMatch(toggle, /#[0-9a-f]{3,8}\b/i);
+  assert.doesNotMatch(languageToggle, /#[0-9a-f]{3,8}\b/i);
   const palette =
     '(white|black|gray|slate|zinc|neutral|stone|red|orange|amber|yellow|lime|green|' +
     'emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)';
   assert.doesNotMatch(toggle, new RegExp(`\\b(?:bg|text|border)-${palette}\\b`));
+  assert.doesNotMatch(languageToggle, new RegExp(`\\b(?:bg|text|border)-${palette}\\b`));
   const files = [
     'src/components/ThemeToggle.astro',
+    'src/components/LanguageToggle.astro',
     'src/components/Header.astro',
     'src/pages/[lang]/index.astro',
     'tests/theme.test.mjs',

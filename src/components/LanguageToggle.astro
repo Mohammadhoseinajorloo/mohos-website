@@ -1,0 +1,31 @@
+---
+import { getLangFromUrl, getLangPrefix } from '../lib/i18n.js';
+
+const { lang = getLangFromUrl(Astro.url) } = Astro.props;
+const otherLang = lang === 'fa' ? 'en' : 'fa';
+const languageHref = Astro.url.pathname.replace(/^\/(en|fa)(?=\/|$)/, getLangPrefix(otherLang));
+const buttonClass =
+  'inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-bg ' +
+  'text-text transition-colors duration-150 ease-out hover:bg-bg-subtle ' +
+  'focus-visible:outline-2 focus-visible:outline-offset-2';
+---
+
+<a
+  class={buttonClass}
+  href={languageHref}
+  aria-label={`Switch language to ${otherLang.toUpperCase()}`}
+  data-language-toggle={otherLang}
+  data-current-lang={lang}
+>
+  {otherLang.toUpperCase()}
+</a>
+
+<script>
+  const languageToggle = document.querySelector('[data-language-toggle]');
+
+  languageToggle?.addEventListener('click', () => {
+    try {
+      localStorage.setItem('language', languageToggle.dataset.languageToggle);
+    } catch {}
+  });
+</script>
