@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@config "../../tailwind.config.mjs";
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-subtle: #f5f5f5;
+  --border: #e5e5e5;
+  --muted: #737373;
+  --text: #171717;
+  --text-strong: #000000;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --bg-subtle: #171717;
+  --border: #262626;
+  --muted: #a3a3a3;
+  --text: #e5e5e5;
+  --text-strong: #ffffff;
+}
