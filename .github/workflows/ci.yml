@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  checks:
+    name: CI checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run test suite
+        run: node --test tests/*.test.mjs
+
+      - name: Project PR policy check (pr-score)
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          node <<'NODE'
+          const { execFileSync } = require('node:child_process');
+
+          const body = process.env.PR_BODY || '';
+          const issueRef = /\b(?:refs?|closes?|fixes|resolves?)\s*:?\s*#\d+/i;
+          if (!issueRef.test(body)) {
+            console.error('PR description must reference an issue, e.g. "Refs: #12" or "Closes: #12".');
+            process.exit(1);
+          }
+
+          const raw = execFileSync('gh', ['pr', 'view', process.env.PR_NUMBER, '--json', 'files'], {
+            encoding: 'utf8',
+          });
+          const files = JSON.parse(raw).files.map((file) => file.path);
+          const lockFile = /(^|\/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?)$/;
+          const changed = files.filter((file) => !lockFile.test(file));
+          if (changed.length > 3) {
+            console.error(
+              `Micro-PR limit exceeded: ${changed.length} files changed (max 3, lock files excluded).`,
+            );
+            process.exit(1);
+          }
+
+          const count = changed.length;
+          console.log(`PR #${process.env.PR_NUMBER}: issue reference found; ${count} non-lock file(s) changed.`);
+          NODE
