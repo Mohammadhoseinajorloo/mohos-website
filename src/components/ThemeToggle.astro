@@ -1,0 +1,63 @@
+---
+const iconButton =
+  'inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-bg ' +
+  'text-text transition-colors duration-150 ease-out hover:bg-bg-subtle ' +
+  'focus-visible:outline-2 focus-visible:outline-offset-2';
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  class={iconButton}
+  aria-label="Toggle color theme"
+  aria-pressed="false"
+  data-theme-toggle
+>
+  <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+  </svg>
+  <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2" />
+    <path d="M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+  </svg>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.querySelector('[data-theme-toggle]');
+
+  function syncThemeToggle() {
+    const dark = root.classList.contains('dark');
+    toggle?.setAttribute('aria-pressed', String(dark));
+    toggle?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+
+  toggle?.addEventListener('click', () => {
+    const dark = !root.classList.contains('dark');
+    root.classList.toggle('dark', dark);
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    } catch {}
+    syncThemeToggle();
+  });
+
+  syncThemeToggle();
+</script>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    html,
+    body,
+    body *,
+    body *::before,
+    body *::after {
+      transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease;
+    }
+  }
+</style>
