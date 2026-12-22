@@ -1,0 +1,28 @@
+---
+import Hero from '../../components/Hero.astro';
+import '../../styles/global.css';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'fa' } }];
+}
+
+const { lang = 'en' } = Astro.params;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mohammad Hossein Ajorloo · mohos</title>
+    <meta
+      name="description"
+      content="Portfolio of Mohammad Hossein Ajorloo (mohos), Computer Engineering student and full-stack developer."
+    />
+  </head>
+  <body class="min-h-screen bg-bg text-text antialiased">
+    <main>
+      <Hero lang={lang} />
+    </main>
+  </body>
+</html>
