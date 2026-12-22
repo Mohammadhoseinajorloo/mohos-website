@@ -1,5 +1,6 @@
 ---
 import Hero from '../../components/Hero.astro';
+import ThemeToggle from '../../components/ThemeToggle.astro';
 import '../../styles/global.css';
 
 export function getStaticPaths() {
@@ -19,8 +20,28 @@ const { lang = 'en' } = Astro.params;
       name="description"
       content="Portfolio of Mohammad Hossein Ajorloo (mohos), Computer Engineering student and full-stack developer."
     />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        let theme = 'light';
+        try {
+          const stored = localStorage.getItem('theme');
+          if (stored === 'dark' || stored === 'light') {
+            theme = stored;
+          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+          }
+        } catch {}
+        root.classList.toggle('dark', theme === 'dark');
+      })();
+    </script>
   </head>
   <body class="min-h-screen bg-bg text-text antialiased">
+    <header class="border-b border-border">
+      <div class="mx-auto flex h-16 w-full max-w-[1100px] items-center justify-end px-4 sm:px-8">
+        <ThemeToggle />
+      </div>
+    </header>
     <main>
       <Hero lang={lang} />
     </main>
