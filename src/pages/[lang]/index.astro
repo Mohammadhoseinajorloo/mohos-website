@@ -1,6 +1,7 @@
 ---
 import Hero from '../../components/Hero.astro';
 import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
 import '../../styles/global.css';
 
 export function getStaticPaths() {
@@ -36,10 +37,11 @@ const { lang = 'en' } = Astro.params;
       })();
     </script>
   </head>
-  <body class="min-h-screen bg-bg text-text antialiased">
+  <body class="flex min-h-screen flex-col bg-bg text-text antialiased">
     <Header lang={lang} />
-    <main>
+    <main class="flex-1">
       <Hero lang={lang} />
     </main>
+    <Footer />
   </body>
 </html>
