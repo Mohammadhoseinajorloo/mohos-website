@@ -1,6 +1,6 @@
 ---
 import Hero from '../../components/Hero.astro';
-import ThemeToggle from '../../components/ThemeToggle.astro';
+import Header from '../../components/Header.astro';
 import '../../styles/global.css';
 
 export function getStaticPaths() {
@@ -37,11 +37,7 @@ const { lang = 'en' } = Astro.params;
     </script>
   </head>
   <body class="min-h-screen bg-bg text-text antialiased">
-    <header class="border-b border-border">
-      <div class="mx-auto flex h-16 w-full max-w-[1100px] items-center justify-end px-4 sm:px-8">
-        <ThemeToggle />
-      </div>
-    </header>
+    <Header lang={lang} />
     <main>
       <Hero lang={lang} />
     </main>
