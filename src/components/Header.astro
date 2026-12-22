@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+import LanguageToggle from './LanguageToggle.astro';
 
 const { lang = 'en' } = Astro.props;
 
@@ -10,9 +11,6 @@ const navItems = [
   { label: 'Resume', href: `/${lang}/resume` },
   { label: 'Contact', href: `/${lang}/contact` },
 ];
-
-const otherLang = lang === 'fa' ? 'en' : 'fa';
-const languageHref = Astro.url.pathname.replace(/^\/(en|fa)(?=\/|$)/, `/${otherLang}`);
 
 const logoClass =
   'font-mono text-lg font-semibold text-text-strong transition-colors duration-150 ease-out ' +
@@ -41,14 +39,7 @@ const iconButton =
 
     <div class="flex items-center gap-2">
       <ThemeToggle />
-      <a
-        class={iconButton}
-        href={languageHref}
-        aria-label={`Switch language to ${otherLang.toUpperCase()}`}
-        data-language-toggle={otherLang}
-      >
-        {otherLang.toUpperCase()}
-      </a>
+      <LanguageToggle lang={lang} />
       <button
         type="button"
         class={`${iconButton} lg:hidden`}
@@ -83,7 +74,6 @@ const iconButton =
   const header = document.querySelector('[data-site-header]');
   const toggle = header?.querySelector('[data-menu-toggle]');
   const menu = header?.querySelector('[data-mobile-menu]');
-  const languageToggle = header?.querySelector('[data-language-toggle]');
 
   function setMenuOpen(open) {
     toggle?.setAttribute('aria-expanded', String(open));
@@ -100,11 +90,5 @@ const iconButton =
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') setMenuOpen(false);
-  });
-
-  languageToggle?.addEventListener('click', () => {
-    try {
-      localStorage.setItem('language', languageToggle.dataset.languageToggle);
-    } catch {}
   });
 </script>
