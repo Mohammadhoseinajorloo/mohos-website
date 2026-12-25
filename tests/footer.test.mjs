@@ -9,14 +9,15 @@ const read = (file) => readFileSync(path.join(root, file), 'utf8');
 const footer = read('src/components/Footer.astro');
 const page = read('src/pages/[lang]/index.astro');
 
-test('footer provides GitHub, LinkedIn, Email and RSS links', () => {
-  for (const label of ['GitHub', 'LinkedIn', 'Email', 'RSS']) {
+test('footer provides GitHub, LinkedIn and Email links', () => {
+  for (const label of ['GitHub', 'LinkedIn', 'Email']) {
     assert.match(footer, new RegExp(`label: '${label}'`));
   }
+  assert.doesNotMatch(footer, /label: 'RSS'/);
+  assert.doesNotMatch(footer, /href: '\/rss\.xml'/);
   assert.match(footer, /https:\/\/github\.com\/Mohammadhoseinajorloo/);
   assert.match(footer, /https:\/\/linkedin\.com\/in\/mohammadhoseinajorloo/);
   assert.match(footer, /mailto:mohammadhoseinajorloo76@gmail\.com/);
-  assert.match(footer, /href: '\/rss\.xml'/);
   assert.match(footer, /external: true/);
   assert.match(footer, /target: '_blank', rel: 'noopener noreferrer'/);
   assert.match(footer, /\{link\.label\}/);
