@@ -1,0 +1,17 @@
+{
+  "root": true,
+  "extends": ["plugin:astro/recommended"],
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+  },
+  "overrides": [
+    {
+      "files": ["*.astro"],
+      "parser": "astro-eslint-parser",
+      "parserOptions": {
+        "extraFileExtensions": [".astro"]
+      }
+    }
+  ]
+}
