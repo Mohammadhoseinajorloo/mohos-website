@@ -28,7 +28,10 @@ test('button supports button and link rendering with accessible attributes', () 
   assert.match(button, /const \{\n  href,\n  variant = 'primary',\n  type = 'button',/);
   assert.match(button, /disabled = false,/);
   assert.match(button, /<a class=\{buttonClass\} href=\{href\} \{\.\.\.attrs\}>/);
-  assert.match(button, /<button class=\{buttonClass\} type=\{type\} disabled=\{disabled\} \{\.\.\.attrs\}>/);
+  assert.match(
+    button,
+    /<button class=\{buttonClass\} type=\{type\} disabled=\{disabled\} \{\.\.\.attrs\}>/,
+  );
   assert.match(button, /<slot \/>/);
 });
 
@@ -66,7 +69,10 @@ test('link is token-themed, RTL-safe, transitioned and free of hardcoded colors'
 test('card renders a flat token-based surface with a subtle hover effect', () => {
   assert.match(card, /as: Tag = 'div'/);
   assert.match(card, /rounded-md border border-border bg-bg p-6 text-start/);
-  assert.match(card, /transition-colors duration-150 ease-out hover:border-muted hover:bg-bg-subtle/);
+  assert.match(
+    card,
+    /transition-colors duration-150 ease-out hover:border-muted hover:bg-bg-subtle/,
+  );
   assert.match(card, /<Tag class=\{cardClass\} \{\.\.\.attrs\}>/);
   assert.match(card, /<slot \/>/);
 });
