@@ -1,0 +1,16 @@
+---
+const { variant = 'default', class: className = '', ...attrs } = Astro.props;
+
+const baseClass =
+  'inline-flex items-center whitespace-nowrap rounded-md border px-2 py-1 text-start ' +
+  'text-xs font-medium transition-colors duration-150 ease-out';
+const variants = {
+  default: 'border-border bg-bg-subtle text-muted',
+  outline: 'border-border bg-bg text-muted',
+};
+const badgeClass = `${baseClass} ${variants[variant] ?? variants.default} ${className}`.trim();
+---
+
+<span class={badgeClass} {...attrs}>
+  <slot />
+</span>

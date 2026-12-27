@@ -1,0 +1,14 @@
+---
+const { as: Tag = 'div', class: className = '', ...attrs } = Astro.props;
+
+const baseClass = 'rounded-md border border-border bg-bg p-6 text-start';
+const cardClass = [
+  baseClass,
+  'transition-colors duration-150 ease-out hover:border-muted hover:bg-bg-subtle',
+  className,
+].filter(Boolean).join(' ');
+---
+
+<Tag class={cardClass} {...attrs}>
+  <slot />
+</Tag>
