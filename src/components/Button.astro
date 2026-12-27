@@ -1,0 +1,31 @@
+---
+const {
+  href,
+  variant = 'primary',
+  type = 'button',
+  disabled = false,
+  class: className = '',
+  ...attrs
+} = Astro.props;
+
+const baseClass =
+  'inline-flex items-center justify-center gap-2 rounded-md border px-5 py-3 ' +
+  'text-center text-sm font-medium transition-colors duration-150 ease-out ' +
+  'focus-visible:outline-2 focus-visible:outline-offset-2 ' +
+  'disabled:pointer-events-none disabled:opacity-50';
+const variants = {
+  primary: 'border-transparent bg-text-strong text-bg hover:opacity-80',
+  outline: 'border-border bg-bg text-text hover:bg-bg-subtle',
+};
+const buttonClass = `${baseClass} ${variants[variant] ?? variants.primary} ${className}`.trim();
+---
+
+{href ? (
+  <a class={buttonClass} href={href} {...attrs}>
+    <slot />
+  </a>
+) : (
+  <button class={buttonClass} type={type} disabled={disabled} {...attrs}>
+    <slot />
+  </button>
+)}

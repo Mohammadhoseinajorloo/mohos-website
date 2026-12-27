@@ -1,0 +1,25 @@
+---
+const { href = '#', active, class: className = '', ...attrs } = Astro.props;
+
+const hrefPath = String(href).split(/[?#]/)[0].replace(/\/+$/, '') || '/';
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isExternal = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(String(href));
+const isHash = String(href).startsWith('#');
+const isActive = active ?? (!isExternal && !isHash && hrefPath === currentPath);
+
+const baseClass =
+  'inline-flex items-center gap-1 text-start text-sm font-medium underline-offset-4 ' +
+  'transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2';
+const activeClass = 'text-text-strong underline';
+const inactiveClass = 'text-muted hover:text-text-strong hover:underline';
+const linkClass = `${baseClass} ${isActive ? activeClass : inactiveClass} ${className}`.trim();
+---
+
+<a
+  class={linkClass}
+  href={href}
+  {...attrs}
+  aria-current={isActive ? 'page' : undefined}
+>
+  <slot />
+</a>
