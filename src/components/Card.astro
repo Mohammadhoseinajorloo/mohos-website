@@ -6,7 +6,9 @@ const cardClass = [
   baseClass,
   'transition-colors duration-150 ease-out hover:border-muted hover:bg-bg-subtle',
   className,
-].filter(Boolean).join(' ');
+]
+  .filter(Boolean)
+  .join(' ');
 ---
 
 <Tag class={cardClass} {...attrs}>

@@ -15,11 +15,6 @@ const inactiveClass = 'text-muted hover:text-text-strong hover:underline';
 const linkClass = `${baseClass} ${isActive ? activeClass : inactiveClass} ${className}`.trim();
 ---
 
-<a
-  class={linkClass}
-  href={href}
-  {...attrs}
-  aria-current={isActive ? 'page' : undefined}
->
+<a class={linkClass} href={href} {...attrs} aria-current={isActive ? 'page' : undefined}>
   <slot />
 </a>
