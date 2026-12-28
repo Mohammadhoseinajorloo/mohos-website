@@ -110,6 +110,7 @@ test('about and resume pages read frontmatter and render parsed content', () => 
   assert.match(page, /getResume\(lang === 'fa' \? 'fa' : 'en'\)/);
   assert.match(page, /frontmatter\.bio/);
   assert.match(page, /frontmatter\.education/);
+  assert.match(page, /frontmatter\.languages/);
   assert.match(page, /page === 'about'/);
   assert.match(page, /page === 'resume'/);
   assert.match(page, /set:html=\{resume\.content\}/);

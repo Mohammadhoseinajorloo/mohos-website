@@ -126,6 +126,15 @@ const linkClass =
             ))}
           </ul>
         )}
+        {frontmatter.languages && frontmatter.languages.length > 0 && (
+          <ul class="mt-5 flex flex-wrap gap-2" aria-label="Languages">
+            {frontmatter.languages.map((language) => (
+              <li class="rounded-md border border-border bg-bg-subtle px-2 py-1 font-mono text-xs text-muted">
+                {language}
+              </li>
+            ))}
+          </ul>
+        )}
         <div class="resume-content mt-10" set:html={resume.content} />
       </div>
     </section>
