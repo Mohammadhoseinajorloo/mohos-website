@@ -6,8 +6,8 @@ const links = [
 ];
 
 const containerClass =
-  'mx-auto flex w-full max-w-[1100px] flex-col gap-4 px-4 py-8 text-sm text-muted sm:px-8 ' +
-  'md:flex-row md:items-center md:justify-between';
+  'mx-auto grid w-full max-w-[1100px] grid-cols-1 gap-4 px-4 py-8 text-sm text-muted ' +
+  'sm:grid-cols-2 sm:items-center sm:px-8 md:grid-cols-3 md:gap-6';
 const linkClass =
   'text-muted underline-offset-4 transition-colors duration-150 ease-out hover:text-text-strong ' +
   'hover:underline focus-visible:outline-2 focus-visible:outline-offset-2';
@@ -29,6 +29,6 @@ const linkClass =
         </li>
       ))}
     </ul>
-    <p>Built with Astro</p>
+    <p class="sm:col-span-2 md:col-span-1">Built with Astro</p>
   </div>
 </footer>

@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @config "../../tailwind.config.mjs";
 
+@theme {
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 1024px;
+  --breakpoint-lg: 1280px;
+}
+
 :root {
   color-scheme: light;
   --bg: #ffffff;
@@ -19,4 +25,14 @@
   --muted: #a3a3a3;
   --text: #e5e5e5;
   --text-strong: #ffffff;
+}
+
+.resume-content {
+  overflow-wrap: anywhere;
+}
+
+.resume-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
 }
