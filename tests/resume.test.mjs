@@ -100,8 +100,21 @@ test('resume reader parses English and Persian resumes and renders Markdown', ()
   assert.equal(result.parsed.frontmatter.title, 'test');
   assert.match(result.parsed.content, /<h1>Hello<\/h1>/);
   assert.match(result.parsed.content, /<strong>bold<\/strong>/);
+  assert.deepEqual(result.parsed.highlights, { bioParagraphs: [], skillGroups: [], learningGoals: [] });
   assert.match(result.missing, /Resume file not found/);
   assert.match(result.unsupported, /Unsupported resume language/);
+});
+
+test('resume reader builds About highlights for both languages', () => {
+  const { en, fa } = runResumeModule();
+  for (const resume of [en, fa]) {
+    assert.equal(resume.highlights.bioParagraphs.length, 3);
+    assert.deepEqual(resume.highlights.skillGroups.map((g) => g.category), ['backend', 'frontend', 'tools']);
+    assert.ok(resume.highlights.learningGoals.length >= 4);
+    const skills = resume.highlights.skillGroups.flatMap((group) => group.items);
+    for (const skill of ['Python', 'JavaScript', 'HTML5', 'Docker']) assert.ok(skills.includes(skill));
+  }
+  assert.ok(en.highlights.learningGoals.some((goal) => /full-stack/i.test(goal)));
 });
 
 test('about and resume pages read frontmatter and render parsed content', () => {
@@ -114,6 +127,25 @@ test('about and resume pages read frontmatter and render parsed content', () => 
   assert.match(page, /page === 'about'/);
   assert.match(page, /page === 'resume'/);
   assert.match(page, /set:html=\{resume\.content\}/);
+  assert.match(page, /bioParagraphs\.map/);
+  assert.match(page, /highlights\.(?:learningGoals|skillGroups)/);
+  assert.match(page, /copy\.(?:education|skills|goals|learning|languages|resume)/);
+});
+
+test('blog list renders collection posts chronologically with card metadata', () => {
+  const page = read('src/pages/[lang]/[page].astro');
+  for (const pattern of [
+    /getCollection\('blog'\)/, /entry\.id\.endsWith\(`\.\$\{lang\}`\)/, /Math\.ceil\(/,
+    /b\.data\.date\.getTime\(\) - a\.data\.date\.getTime\(\)/,
+    /grid-cols-1 gap-6 md:grid-cols-2/,
+    /getLocalizedPath\(lang, `blog\/\$\{post\.slug\}`\)/, /!resume && page !== 'blog'/,
+  ]) assert.match(page, pattern);
+  for (const key of ['title', 'excerpt', 'tags']) {
+    assert.match(page, new RegExp(`post\\.data\\.${key}`));
+  }
+  assert.match(read('src/content.config.ts'), /base: '\.\/src\/content\/blog'/);
+  for (const file of ['erp-challenges.en.md', 'my-journey-fullstack.en.md'])
+    assert.ok(existsSync(path.join(root, 'src/content/blog', file)));
 });
 
 test('resume files respect contributing style limits', () => {
